@@ -1,19 +1,17 @@
 import { useState, useEffect } from 'react';
-import Background from '../components/Background';
 import Navbar from '../components/Navbar';
-import LandingCenter from '../components/LandingCenter';
+import HeroCharacter from '../components/HeroCharacter';
 import SignupPanel from '../components/SignupPanel';
-import VideoFooter from '../components/VideoFooter';
+import VideoSection from '../components/VideoSection';
 import LoginModal from '../components/LoginModal';
 import RobotCheckOverlay from '../components/RobotCheckOverlay';
-import CopyrightFooter from '../components/CopyrightFooter';
+import Footer from '../components/Footer';
 
 function LandingPage() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isRobotCheckOpen, setIsRobotCheckOpen] = useState(false);
   const [pendingForm, setPendingForm] = useState(null);
-  
-  // Site configuration
+
   const siteKey = "0x4AAAAAABuyXK8kuvynvgDv";
   const autoOpenLogin = false;
 
@@ -23,13 +21,8 @@ function LandingPage() {
     }
   }, []);
 
-  const openLoginModal = () => {
-    setIsLoginModalOpen(true);
-  };
-
-  const closeLoginModal = () => {
-    setIsLoginModalOpen(false);
-  };
+  const openLoginModal = () => setIsLoginModalOpen(true);
+  const closeLoginModal = () => setIsLoginModalOpen(false);
 
   const handleFormSubmit = (formData, formType) => {
     setPendingForm({ formData, formType });
@@ -38,16 +31,8 @@ function LandingPage() {
 
   const handleRobotCheckComplete = (token) => {
     setIsRobotCheckOpen(false);
-    
     if (pendingForm) {
-      // In a real application, you would submit the form with the token
-      console.log('Form submission with token:', {
-        ...pendingForm,
-        token
-      });
-      
-      // For demo purposes, we'll just log it
-      // In production, you would make an API call here
+      console.log('Form submission with token:', { ...pendingForm, token });
       alert(`${pendingForm.formType} submitted successfully! (Demo only)`);
       setPendingForm(null);
     }
@@ -55,32 +40,34 @@ function LandingPage() {
 
   return (
     <>
-      <Background />
       <Navbar onLoginClick={openLoginModal} />
-      
-      <div className="landing-content">
-        <LandingCenter />
-        <SignupPanel 
-          onAlreadyHaveAccount={openLoginModal}
-          onFormSubmit={handleFormSubmit}
-        />
-      </div>
 
-      <VideoFooter />
+      <section className="hero-section">
+        <div className="hero-bg" aria-hidden="true"></div>
+        <div className="hero-content">
+          <HeroCharacter />
+          <SignupPanel
+            onAlreadyHaveAccount={openLoginModal}
+            onFormSubmit={handleFormSubmit}
+          />
+        </div>
+      </section>
 
-      <LoginModal 
+      <VideoSection />
+
+      <Footer />
+
+      <LoginModal
         isOpen={isLoginModalOpen}
         onClose={closeLoginModal}
         onFormSubmit={handleFormSubmit}
       />
 
-      <RobotCheckOverlay 
+      <RobotCheckOverlay
         isOpen={isRobotCheckOpen}
         siteKey={siteKey}
         onComplete={handleRobotCheckComplete}
       />
-
-      <CopyrightFooter />
     </>
   );
 }

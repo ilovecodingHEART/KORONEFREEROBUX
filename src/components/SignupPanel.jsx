@@ -11,62 +11,72 @@ function SignupPanel({ onAlreadyHaveAccount, onFormSubmit }) {
   };
 
   return (
-    <div className="signup-panel">
-      <h2 className="fs-5 fw-bold text-center mb-3 text-dark">SIGN UP NOW</h2>
+    <div className="signup-card">
+      <h2 className="signup-card-title">Sign Up</h2>
 
-      <a 
-        href="/api/discordapplicationcallback" 
-        className="btn btn-primary w-100 mb-3 fw-bold discord-btn"
+      <a
+        href="/api/discordapplicationcallback"
+        className="discord-btn"
       >
-        <i className="bi bi-discord"></i> Verify with Discord
+        <i className="bi bi-discord"></i>
+        Verify with Discord
       </a>
 
-      <form onSubmit={handleSignup}>
-        <input 
-          type="text" 
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          className="form-control mb-2" 
-          placeholder="Username" 
-          required 
-        />
-        <input 
-          type="password" 
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="form-control mb-2" 
-          placeholder="Password" 
-          required 
-        />
-        <input 
-          type="password" 
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          className="form-control mb-3" 
-          placeholder="Confirm Password" 
-          required 
-        />
+      <div className="signup-divider">
+        <span>or</span>
+      </div>
 
-        <button 
-          type="submit" 
-          className="btn w-100 fw-bold custom-btn-primary"
-        >
-          Sign Up
+      <form onSubmit={handleSignup}>
+        <div className="form-group">
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="form-input"
+            placeholder="Username"
+            required
+            autoComplete="username"
+          />
+        </div>
+        <div className="form-group">
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="form-input"
+            placeholder="Password"
+            required
+            autoComplete="new-password"
+          />
+        </div>
+        <div className="form-group">
+          <input
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className="form-input"
+            placeholder="Confirm Password"
+            required
+            autoComplete="new-password"
+          />
+        </div>
+        <button type="submit" className="btn-brand">
+          Create Account
         </button>
       </form>
 
-      <div className="mt-2 d-flex justify-content-between" style={{fontSize: '12px'}}>
-        <a 
-          href="#" 
+      <div className="form-links">
+        <a
+          href="#"
           onClick={(e) => {
             e.preventDefault();
             onAlreadyHaveAccount();
           }}
-          className="text-muted"
+          className="form-link"
         >
-          Already have an account? Login!
+          Already have an account?
         </a>
-        <a href="/auth/password-reset" className="text-muted">
+        <a href="/auth/password-reset" className="form-link">
           Forgot password?
         </a>
       </div>

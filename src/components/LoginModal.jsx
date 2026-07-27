@@ -19,58 +19,60 @@ function LoginModal({ isOpen, onClose, onFormSubmit }) {
   if (!isOpen) return null;
 
   return (
-    <div 
-      className="modal-overlay" 
-      onClick={handleOverlayClick}
-    >
-      <div className="login-modal-card">
-        <button 
-          className="modal-close-btn" 
-          onClick={onClose}
-        >
+    <div className="modal-overlay" onClick={handleOverlayClick}>
+      <div className="login-card">
+        <button className="login-card-close" onClick={onClose} aria-label="Close">
           &times;
         </button>
-        <h5 className="fw-bold text-center mb-3">Log In</h5>
-        
-        <a 
-          href="/auth/discord-login" 
-          className="btn btn-primary w-100 mb-3 fw-bold discord-btn"
-        >
-          <i className="bi bi-discord"></i> Login with Discord
+        <h3 className="login-card-title">Log In</h3>
+
+        <a href="/auth/discord-login" className="discord-btn">
+          <i className="bi bi-discord"></i>
+          Login with Discord
         </a>
 
+        <div className="signup-divider">
+          <span>or</span>
+        </div>
+
         <form onSubmit={handleLogin}>
-          <input 
-            type="text" 
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Username" 
-            className="form-control mb-2" 
-          />
-          <input 
-            type="password" 
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password" 
-            className="form-control mb-2" 
-          />
-          <input 
-            type="text" 
-            value={totpCode}
-            onChange={(e) => setTotpCode(e.target.value)}
-            placeholder="2FA Code (Optional)" 
-            className="form-control mb-3" 
-          />
-          <button 
-            type="submit" 
-            className="btn w-100 fw-bold custom-btn-primary"
-          >
+          <div className="form-group">
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Username"
+              className="form-input"
+              autoComplete="username"
+            />
+          </div>
+          <div className="form-group">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              className="form-input"
+              autoComplete="current-password"
+            />
+          </div>
+          <div className="form-group">
+            <input
+              type="text"
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value)}
+              placeholder="2FA Code (Optional)"
+              className="form-input"
+              autoComplete="one-time-code"
+            />
+          </div>
+          <button type="submit" className="btn-brand">
             Log In
           </button>
         </form>
-        
-        <div className="mt-2 text-center" style={{fontSize: '12px'}}>
-          <a href="/auth/password-reset" className="text-muted">
+
+        <div className="form-links">
+          <a href="/auth/password-reset" className="form-link">
             Forgot Password?
           </a>
         </div>
